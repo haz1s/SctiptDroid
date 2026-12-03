@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q '*.zip'
+      - run: sed -i 's|o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)|o.getInt(if (ctx.resources.configuration.orientation == 2) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)|; s|o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)|o.getInt(if (ctx.resources.configuration.orientation == 2) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)|' ScriptDroid/app/src/main/java/com/example/scriptdroid/WidgetUpdater.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
